@@ -4,6 +4,8 @@ Merging to `main` deploys to production through one GitHub Actions pipeline: che
 
 ## Backups
 
+Backups are built at the end of R1a, before the month of real use begins. Until then, Neon's 6-hour restore is the only protection.
+
 Neon's free plan can restore only the last 6 hours, so a nightly GitHub Actions job makes our own copy: `pg_dump` over the direct connection, encrypted with [age](https://github.com/FiloSottile/age), uploaded to a private Cloudflare R2 bucket.
 
 - **Storage**: Cloudflare R2 includes 10 GB a month for free and does not charge for downloads. Our dumps should be a few megabytes. It requires adding a subscription to the Cloudflare account, and use above the free amount is billed.
@@ -21,7 +23,7 @@ Neon's free plan can restore only the last 6 hours, so a nightly GitHub Actions 
 
 - Losing both copies of the private key makes every backup useless.
 - Deleted accounts stay in encrypted backups for up to 30 days. After restoring a backup, accounts deleted since then must be deleted again.
-- GitHub can skip scheduled jobs, and turns them off in public repos after 60 days without activity. Something outside GitHub must alert the owner when no backup has arrived for 48 hours. **R0 check**: choose a free service for this.
+- GitHub can skip scheduled jobs, and turns them off in public repos after 60 days without activity. Something outside GitHub must alert the owner when no backup has arrived for 48 hours. Choose a free service for this when backups are built.
 - For a short time the new database runs with the old API, and the new API with the old web app. Each change must work with the previous version, so removing a column or field takes two releases.
 - A merged migration is never edited. Fix it with a new one.
 - One full restore, using the offline copy of the key, is tested before the R1a month of real use begins.

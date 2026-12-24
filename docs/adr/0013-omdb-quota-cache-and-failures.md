@@ -13,6 +13,8 @@ One evening of searching must not leave everyone without title details. We count
 - **Failures**: `TitleProvider` reports only `not_found`, `quota_exhausted` or `unavailable`. Requests time out after 5 seconds, and five failures in a row pause requests for one minute. This state is kept in Postgres because API instances do not share memory.
 - **OMDb's own quota error** overrides our count and stops requests until the next reset.
 
+[ADR 0016](0016-lookup-limit-and-stored-not-found.md) extends this with a daily limit on unstored titles per user, and stores `not_found` results for 7 days.
+
 ## Considered Options
 
 - **Redis for the cache and counters**: another service to run, for a load Postgres handles easily.

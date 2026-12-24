@@ -26,7 +26,7 @@ There is no admin role in the MVP.
 | Release | Contents |
 | --- | --- |
 | R0 | Walking skeleton with no user-visible features. Check real OMDb search behaviour with a key (see Open items). |
-| R1a | Landing page, Google sign-in, search with one-tap add, title page, editing and deleting entries, plain library sorted newest first, per-user search limit, OMDb attribution. |
+| R1a | Landing page, Google sign-in, search with one-tap add, title page, editing and deleting entries, plain library sorted newest first, per-user search limit, OMDb attribution. Backups come last, before the month of real use. |
 | R1b | Library filters and other sorting, instant library matches in search, IMDb link or ID in search, stored-title fallback when OMDb is unavailable. |
 | R2 | Username and public profile, email and password sign-in, account deletion. |
 | R3 | Stats. |
@@ -44,7 +44,7 @@ IDs are stable. "Changed" means the decision differs from the original brief.
 - **D-13** (changed) Search and all entry actions require sign-in. Guests can open title pages we already have stored. This protects the shared daily OMDb quota.
 - **D-14** Only the backend calls OMDb. Title data is stored after the first fetch. Search runs on Enter or a pause in typing. See [ADR 0003](adr/0003-store-omdb-title-data.md).
 - **D-19** Search shows one mixed list of movies and series with a type badge and "Load more". Episodes and other types are removed, so pages may be uneven in length.
-- **D-20** Anyone with a Google account can sign up. Each user can make 100 OMDb searches a day, which normal use should not reach. Repeated searches answered from our own store do not count. See [ADR 0013](adr/0013-omdb-quota-cache-and-failures.md).
+- **D-20** Anyone with a Google account can sign up. Each user can make 100 OMDb searches a day, which normal use should not reach. Repeated searches answered from our own store do not count. Separately, each user can look up 100 titles a day that we do not have stored. See [ADR 0013](adr/0013-omdb-quota-cache-and-failures.md) and [ADR 0016](adr/0016-lookup-limit-and-stored-not-found.md).
 - **D-21** When OMDb is down or the quota is used up, search covers stored titles only and says so. The library keeps working.
 - **D-30** Search also accepts an IMDb link or ID, and says so when nothing is found.
 - **D-31** There is one search box. It shows matches from the user's library as they type, then OMDb results. Results already in the library show their status.

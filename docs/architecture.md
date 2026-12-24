@@ -89,7 +89,7 @@ The features are `search`, `entries`, `library`, `titles`, `account` and `profil
 Copy these patterns once they are built in R1a:
 
 - **`library`**: the full module layout, with `domain/` rules and separate owner and public DTOs.
-- **`catalog`**: an outside service behind an interface, with quota, cache and failures ([0012](adr/0012-partial-and-full-snapshots.md), [0013](adr/0013-omdb-quota-cache-and-failures.md)).
+- **`catalog`**: an outside service behind an interface, with quota, cache and failures ([0012](adr/0012-partial-and-full-snapshots.md), [0013](adr/0013-omdb-quota-cache-and-failures.md), [0016](adr/0016-lookup-limit-and-stored-not-found.md)).
 - **`features/entries`** in the web app: components, Server Actions and `data-access/` working together.
 
 ## Testing
@@ -118,7 +118,8 @@ Prove these before building features on them, in this order.
 | Dependency injection in Vercel's build of the API ([0011](adr/0011-contract-generated-from-nestjs.md)) | Deploy the output of `nest build` |
 | `openapi.json` generated in the real workspace, without a database or secrets ([0011](adr/0011-contract-generated-from-nestjs.md)) | Generate it from a running app with a test database |
 | OMDb search results, quota reset and limit error ([0013](adr/0013-omdb-quota-cache-and-failures.md), [product.md](product.md#open-items)) | Adjust D-19 or the quota rules |
-| A backup restored with the offline key, and an alert when one is missing ([0014](adr/0014-deployment-migrations-backups.md)) | Do not start the R1a month |
+
+Backups come later, at the end of R1a. The month of real use does not start until a backup has been restored with the offline key and an alert has arrived for a missing one ([0014](adr/0014-deployment-migrations-backups.md)).
 
 Before the repo becomes public, complete [the checklist](going-public.md).
 
@@ -139,3 +140,4 @@ Before the repo becomes public, complete [the checklist](going-public.md).
 - [0013](adr/0013-omdb-quota-cache-and-failures.md) OMDb quota, cache and failures
 - [0014](adr/0014-deployment-migrations-backups.md) Deployment, migrations and backups
 - [0015](adr/0015-architecture-enforcement.md) Architecture enforcement
+- [0016](adr/0016-lookup-limit-and-stored-not-found.md) Lookup Limit and stored `not_found` results

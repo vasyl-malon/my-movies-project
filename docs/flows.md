@@ -39,6 +39,8 @@ If a guest signs in from a title page, they return to that page.
 - Shows poster, title, year, plot, genres, runtime and IMDb rating. Missing values are left out.
 - A user also sees their entry, or the status buttons if there is none.
 - A guest sees the same title data and a prompt to sign in. If we do not have the title stored, the guest is asked to sign in to view it.
+- An ID that is not a movie or series shows a 404. We remember these for 7 days, so guests see it too.
+- A user who reaches the daily Lookup Limit is told when they can look up new titles again. Stored titles still open.
 
 ## 4. Edit an entry
 

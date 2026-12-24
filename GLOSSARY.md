@@ -46,6 +46,10 @@ _Avoid_: Rate limit, search limit
 The number of searches one **User** may send to the **Title Provider** per day.
 _Avoid_: Quota
 
+**Lookup Limit**:
+The number of **Titles** we have not stored that one **User** may request from the **Title Provider** per day. Separate from the **Search Limit**.
+_Avoid_: Quota, title limit
+
 ### Library
 
 **Library**:
