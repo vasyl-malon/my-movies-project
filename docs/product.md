@@ -119,6 +119,7 @@ Season or episode progress, trending or curated lists, other languages, friends 
 ## Open items
 
 - The list of reserved usernames (D-23).
+- To decide before R1a: whether completing a partial snapshot counts towards the Lookup Limit ([ADR 0016](adr/0016-lookup-limit-and-stored-not-found.md)).
 - To check in R0: what an unfiltered OMDb search returns, how many results a page holds, and which fields are included. If mixed results prove unusable, revisit D-19.
 - To check in R0: when OMDb's daily quota resets and how it reports the limit ([ADR 0013](adr/0013-omdb-quota-cache-and-failures.md)).
 - To check in R0: how long the first load takes on a phone after the site has been idle. Over 3 seconds reopens the hosting choice ([ADR 0006](adr/0006-free-hosting-vercel-neon.md)).

@@ -4,9 +4,9 @@ Merging to `main` deploys to production through one GitHub Actions pipeline: che
 
 ## Backups
 
-Backups are built at the end of R1a, before the month of real use begins. Until then, Neon's 6-hour restore is the only protection.
+Backups are built at the end of R1a, before the month of real use begins.
 
-Neon's free plan can restore only the last 6 hours, so a nightly GitHub Actions job makes our own copy: `pg_dump` over the direct connection, encrypted with [age](https://github.com/FiloSottile/age), uploaded to a private Cloudflare R2 bucket.
+Neon's free plan can restore only the last 6 hours, which is the only protection until then. So a nightly GitHub Actions job makes our own copy: `pg_dump` over the direct connection, encrypted with [age](https://github.com/FiloSottile/age), uploaded to a private Cloudflare R2 bucket.
 
 - **Storage**: Cloudflare R2 includes 10 GB a month for free and does not charge for downloads. Our dumps should be a few megabytes. It requires adding a subscription to the Cloudflare account, and use above the free amount is billed.
 - **Retention**: a bucket lock stops anyone from deleting or overwriting a backup for 30 days, and a lifecycle rule then deletes it. This matters because the upload token could otherwise delete backups too.

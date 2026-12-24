@@ -47,7 +47,7 @@ The number of searches one **User** may send to the **Title Provider** per day.
 _Avoid_: Quota
 
 **Lookup Limit**:
-The number of **Titles** we have not stored that one **User** may request from the **Title Provider** per day. Separate from the **Search Limit**.
+The number of requests one **User** may cause to the **Title Provider** per day by opening **IMDb IDs** we have no **Title Snapshot** for. Separate from the **Search Limit**.
 _Avoid_: Quota, title limit
 
 ### Library

@@ -7,15 +7,16 @@ Extends [ADR 0013](0013-omdb-quota-cache-and-failures.md). Opening a title we do
 - **What counts**: only requests actually sent to OMDb. Stored titles, stored `not_found` results, and requests refused by the quota or the one-minute pause do not. The check and the count are one atomic step in Postgres, so parallel requests cannot pass the limit.
 - **Never stored as `not_found`**: `unavailable` and `quota_exhausted`. They say nothing about whether the title exists.
 
-`catalog` owns both tables. A `not_found` result is kept apart from Title Snapshots, so a snapshot row always means a real title.
+`catalog` owns the `not_found` results and the lookup counts. A `not_found` result is kept apart from title snapshots, so a snapshot row always means a real title.
 
 ## Considered Options
 
-- **Only the site-wide quota**: simpler, but one user or script could block new titles for everyone until the next day.
-- **One limit shared with searches**: a long evening of searching would stop the user from opening the titles they found.
+- **Only the Provider Quota**: simpler, but one user or script could block new titles for everyone until the next day.
+- **One limit shared with searches**: a long evening of searching would stop the user from opening a link to a title we do not have.
 
 ## Consequences
 
 - A title that OMDb adds after we asked can stay a 404 on our site for up to 7 days.
 - Ten users at their limit can still use up the Provider Quota. That is accepted for a site of this size.
+- **Open until R1a**: whether a request that completes a partial snapshot ([ADR 0012](0012-partial-and-full-snapshots.md)) counts towards the Lookup Limit. R0 writes only full snapshots, so it does not arise yet.
 - The lookup count is user data, so its rows are deleted with the user ([ADR 0008](0008-api-modules-and-table-ownership.md)).
