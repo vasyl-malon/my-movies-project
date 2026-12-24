@@ -11,3 +11,7 @@ The five default triage labels, each named after its role. See `docs/agents/tria
 ### Domain docs
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+## Architecture
+
+Read `docs/architecture.md` and relevant ADRs before any design; deviations only via a new ADR.
