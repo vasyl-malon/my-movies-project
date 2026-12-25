@@ -8,6 +8,8 @@ import tseslint from 'typescript-eslint';
 /** For every package. */
 export const base = defineConfig(
   globalIgnores(['**/dist/']),
+  // ESLint silently skips a file type that no config names, and .jsx is not a default.
+  { files: ['**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'] },
   js.configs.recommended,
   tseslint.configs.recommended,
   {
@@ -24,6 +26,10 @@ export const base = defineConfig(
 
 const NO_CACHING = 'Next.js must not cache anything it gets from the API (ADR 0010).';
 
+// `next/cache`, `next/cache.js`, and the internal files they come from. `.` stands for `/`,
+// which an ESLint selector cannot contain.
+const CACHE_MODULE = '^next.(dist.*)?cache';
+
 /** For the web app. */
 export const web = defineConfig(
   base,
@@ -33,12 +39,13 @@ export const web = defineConfig(
   {
     rules: {
       // Lists what is allowed, so a caching function added by a later Next.js is blocked too.
+      // These store nothing: they refresh a page after a change, or opt out of caching.
       'no-restricted-imports': [
         'error',
         {
           paths: ['next/cache', 'next/cache.js'].map((name) => ({
             name,
-            allowImportNames: ['refresh', 'revalidatePath'],
+            allowImportNames: ['io', 'refresh', 'revalidatePath', 'unstable_noStore'],
             message: NO_CACHING,
           })),
           patterns: [{ regex: '^next/dist/.*cache', message: NO_CACHING }],
@@ -47,12 +54,11 @@ export const web = defineConfig(
       'no-restricted-syntax': [
         'error',
         {
-          selector: 'ImportExpression > Literal[value=/^next.(dist.*)?cache/]',
+          selector: `ImportExpression > Literal[value=/${CACHE_MODULE}/]`,
           message: NO_CACHING,
         },
         {
-          selector:
-            'ImportExpression > TemplateLiteral > TemplateElement[value.cooked=/^next.(dist.*)?cache/]',
+          selector: `ImportExpression > TemplateLiteral > TemplateElement[value.cooked=/${CACHE_MODULE}/]`,
           message: NO_CACHING,
         },
         {

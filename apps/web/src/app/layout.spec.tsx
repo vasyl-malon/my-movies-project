@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import RootLayout from './layout';
 
-// Next.js renders every page, including the 404 page, inside the root layout.
+// Next.js renders every page, including the 404 and error pages, inside the root layout.
 describe('root layout', () => {
   const html = renderToStaticMarkup(
     <RootLayout>

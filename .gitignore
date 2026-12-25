@@ -10,12 +10,13 @@ next-env.d.ts
 .env*
 *.age
 
-# Database dumps. Migrations are plain .sql files, so those stay tracked.
+# Database dumps. Migrations are plain .sql files too, so their folders are exempt.
+*.sql
+*.sql.*
+!**/drizzle/**/*.sql
+!**/migrations/**/*.sql
 *.dump
 *.dump.*
-*dump*.sql
-*backup*.sql
-*.sql.gz
 *.pgdump
 *.backup
 

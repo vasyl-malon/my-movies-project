@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { web } from '@my-movies/tooling/eslint';
 
 const eslint = new ESLint({
-  cwd: resolve(import.meta.dirname, '../fixtures/apps/web'),
+  cwd: resolve(import.meta.dirname, 'fixtures/apps/web'),
   overrideConfigFile: true,
   overrideConfig: web,
 });
@@ -23,6 +23,7 @@ describe('ESLint rules for the web app', () => {
     ['no-restricted-imports', 'caches-by-namespace.ts'],
     ['no-restricted-imports', 'caches-by-file-extension.ts'],
     ['no-restricted-imports', 'caches-by-internal-path.ts'],
+    ['no-restricted-imports', 'caches-in-jsx.jsx'],
     ['no-restricted-syntax', 'caches-by-dynamic-import.ts'],
     ['no-restricted-syntax', 'caches-by-template-import.ts'],
     ['no-restricted-syntax', 'caches-by-directive.ts'],
@@ -32,10 +33,11 @@ describe('ESLint rules for the web app', () => {
     expect(await rulesReportedFor(file)).toEqual([{ ruleId, severity: ERROR }]);
   });
 
-  it.each(['allowed-refreshes-page.ts', 'allowed-disables-with-reason.ts'])(
-    'reports nothing for %s',
-    async (file) => {
-      expect(await rulesReportedFor(file)).toEqual([]);
-    },
-  );
+  it.each([
+    'allowed-refreshes-page.ts',
+    'allowed-opts-out-of-caching.ts',
+    'allowed-disables-with-reason.ts',
+  ])('reports nothing for %s', async (file) => {
+    expect(await rulesReportedFor(file)).toEqual([]);
+  });
 });

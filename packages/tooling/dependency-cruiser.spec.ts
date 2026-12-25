@@ -7,7 +7,7 @@ interface Report {
   summary: { violations: { from: string; rule: { name: string } }[] };
 }
 
-const tooling = resolve(import.meta.dirname, '..');
+const tooling = import.meta.dirname;
 
 /** Runs the command `lint` runs, on the miniature repo in `fixtures/`. */
 function cruiseExamples(): Report {
