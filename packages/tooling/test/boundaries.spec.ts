@@ -2,15 +2,15 @@ import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-interface Violation {
-  from: string;
-  rule: { name: string };
+interface Report {
+  modules: { source: string; dependencies: { couldNotResolve: boolean }[] }[];
+  summary: { violations: { from: string; rule: { name: string } }[] };
 }
 
 const tooling = resolve(import.meta.dirname, '..');
 
 /** Runs the command `lint` runs, on the miniature repo in `fixtures/`. */
-function findViolations(): Violation[] {
+function cruiseExamples(): Report {
   const output = execFileSync(
     resolve(tooling, 'node_modules/.bin/depcruise'),
     [
@@ -23,11 +23,12 @@ function findViolations(): Violation[] {
     ],
     { cwd: resolve(tooling, 'fixtures'), encoding: 'utf8' },
   );
-  return (JSON.parse(output) as { summary: { violations: Violation[] } }).summary.violations;
+  return JSON.parse(output) as Report;
 }
 
 describe('dependency-cruiser rules', () => {
-  const reported = findViolations().map(({ from, rule }) => `${rule.name}: ${from}`);
+  const { modules, summary } = cruiseExamples();
+  const reported = summary.violations.map(({ from, rule }) => `${rule.name}: ${from}`);
 
   it.each([
     ['repo-1-apps-never-import-each-other', 'apps/web/src/app/imports-api-by-path.ts'],
@@ -44,5 +45,15 @@ describe('dependency-cruiser rules', () => {
 
   it('reports nothing for allowed imports', () => {
     expect(reported.filter((line) => line.includes('/allowed-'))).toEqual([]);
+  });
+
+  it('follows the allowed imports, so that a rule could have reported them', () => {
+    const allowed = modules.filter(({ source }) => source.includes('/allowed-imports-'));
+    const broken = allowed.filter(({ dependencies }) =>
+      dependencies.some(({ couldNotResolve }) => couldNotResolve),
+    );
+
+    expect(allowed).not.toEqual([]);
+    expect(broken.map(({ source }) => source)).toEqual([]);
   });
 });

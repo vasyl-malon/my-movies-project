@@ -1,1 +1,1 @@
-export { helper } from '../components/allowed-imports-util';
+export { helper } from '../../components/allowed-imports-util';
