@@ -36,18 +36,25 @@ export const web = defineConfig(
       'no-restricted-imports': [
         'error',
         {
-          paths: [
-            {
-              name: 'next/cache',
-              allowImportNames: ['refresh', 'revalidatePath'],
-              message: NO_CACHING,
-            },
-          ],
+          paths: ['next/cache', 'next/cache.js'].map((name) => ({
+            name,
+            allowImportNames: ['refresh', 'revalidatePath'],
+            message: NO_CACHING,
+          })),
+          patterns: [{ regex: '^next/dist/.*cache', message: NO_CACHING }],
         },
       ],
       'no-restricted-syntax': [
         'error',
-        { selector: "ImportExpression[source.value='next/cache']", message: NO_CACHING },
+        {
+          selector: 'ImportExpression > Literal[value=/^next.(dist.*)?cache/]',
+          message: NO_CACHING,
+        },
+        {
+          selector:
+            'ImportExpression > TemplateLiteral > TemplateElement[value.cooked=/^next.(dist.*)?cache/]',
+          message: NO_CACHING,
+        },
         {
           selector: 'ExpressionStatement[directive=/^use cache/]',
           message: NO_CACHING,
