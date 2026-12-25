@@ -1,0 +1,29 @@
+{
+  "name": "@my-movies/tooling",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tsconfig/*": "./tsconfig/*",
+    "./eslint": "./eslint.js"
+  },
+  "scripts": {
+    "lint": "eslint --max-warnings 0 .",
+    "boundaries": "cd ../.. && depcruise --config packages/tooling/dependency-cruiser.js apps packages",
+    "typecheck": "tsc --noEmit",
+    "unit": "vitest run"
+  },
+  "dependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+    "@eslint/js": "^10.0.1",
+    "@next/eslint-plugin-next": "^16.5.3",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript-eslint": "^8.77.0"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "dependency-cruiser": "^18.9.1",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

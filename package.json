@@ -1,0 +1,19 @@
+{
+  "name": "my-movies",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": "^24.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "lint": "turbo run lint boundaries",
+    "typecheck": "turbo run typecheck",
+    "unit": "turbo run unit",
+    "build": "turbo run build"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.17"
+  }
+}

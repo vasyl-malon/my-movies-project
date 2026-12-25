@@ -1,0 +1,58 @@
+import comments from '@eslint-community/eslint-plugin-eslint-comments';
+import js from '@eslint/js';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import next from '@next/eslint-plugin-next';
+import reactHooks from 'eslint-plugin-react-hooks';
+import tseslint from 'typescript-eslint';
+
+/** For every package. */
+export const base = defineConfig(
+  globalIgnores(['**/dist/']),
+  js.configs.recommended,
+  tseslint.configs.recommended,
+  {
+    plugins: { '@eslint-community/eslint-comments': comments },
+    rules: {
+      // ADR 0015: every `eslint-disable` needs a written reason, after `--`.
+      '@eslint-community/eslint-comments/require-description': [
+        'error',
+        { ignore: ['eslint-enable', 'exported', 'global', 'globals'] },
+      ],
+    },
+  },
+);
+
+const NO_CACHING = 'Next.js must not cache anything it gets from the API (ADR 0010).';
+
+/** For the web app. */
+export const web = defineConfig(
+  base,
+  globalIgnores(['**/.next/', '**/next-env.d.ts']),
+  next.configs['core-web-vitals'],
+  reactHooks.configs.flat.recommended,
+  {
+    rules: {
+      // Lists what is allowed, so a caching function added by a later Next.js is blocked too.
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'next/cache',
+              allowImportNames: ['refresh', 'revalidatePath'],
+              message: NO_CACHING,
+            },
+          ],
+        },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        { selector: "ImportExpression[source.value='next/cache']", message: NO_CACHING },
+        {
+          selector: 'ExpressionStatement[directive=/^use cache/]',
+          message: NO_CACHING,
+        },
+      ],
+    },
+  },
+);

@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+.next/
+.turbo/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets, in every folder
+.env*
+*.age
+
+# Database dumps. Migrations are plain .sql files, so those stay tracked.
+*.dump
+*.dump.*
+*dump*.sql
+*.sql.gz
+*.pgdump
+*.backup
+
+.DS_Store
