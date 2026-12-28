@@ -1,5 +1,7 @@
 # Deployment, migrations and backups
 
+_Amended by [ADR 0017](0017-develop-staging-main-production.md): `develop` is a long-lived branch that deploys to staging._
+
 Merging to `main` deploys to production through one GitHub Actions pipeline: checks, then migrations, then the API, then the web app. A failed step stops the rest. Vercel's automatic deployments are off, including previews, so nothing outside this pipeline can touch production data. There is no staging and no long-lived `develop` branch, because a solo developer would only merge everything twice.
 
 ## Backups

@@ -1,5 +1,7 @@
 # Architecture enforcement
 
+_Amended by [ADR 0017](0017-develop-staging-main-production.md): `develop` gets a ruleset too, release PRs to `main` use a merge commit, and `guard` protects migrations already on `develop`._
+
 Much of this code will be written by AI agents, and written rules alone drift. So every architecture rule has a mechanism that fails when it is broken, and changing a mechanism requires an ADR.
 
 ## Package boundaries
