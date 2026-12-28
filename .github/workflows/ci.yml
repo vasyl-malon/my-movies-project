@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        check: [lint, typecheck, unit, build]
+        check: [lint, typecheck, unit, api, build]
     steps:
       - uses: actions/checkout@v7
         with:

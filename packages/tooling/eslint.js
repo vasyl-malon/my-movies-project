@@ -24,6 +24,34 @@ export const base = defineConfig(
   },
 );
 
+const CONFIG_ONLY =
+  'Environment variables are read only in config/, which checks them at startup (ADR 0015).';
+
+/** For both apps. */
+const environmentOnlyInConfig = defineConfig({
+  ignores: ['src/config/**'],
+  rules: {
+    'no-restricted-properties': [
+      'error',
+      { object: 'process', property: 'env', message: CONFIG_ONLY },
+      // Or `globalThis.process.env` would get past the line above.
+      { object: 'globalThis', property: 'process', message: 'Use `process` directly.' },
+    ],
+    // The typescript-eslint version of the rule, because the web app's caching rule already uses
+    // ESLint's own, and a second set of options would replace the first.
+    '@typescript-eslint/no-restricted-imports': [
+      'error',
+      { paths: ['process', 'node:process'].map((name) => ({ name, message: CONFIG_ONLY })) },
+    ],
+  },
+});
+
+/** For the API. */
+export const api = defineConfig(base, environmentOnlyInConfig, {
+  // ADR 0015: the API logs only through its logger.
+  rules: { 'no-console': 'error' },
+});
+
 const NO_CACHING = 'Next.js must not cache anything it gets from the API (ADR 0010).';
 
 // `next/cache`, `next/cache.js`, and the internal files they come from. `.` stands for `/`,
@@ -33,6 +61,7 @@ const CACHE_MODULE = '^next.(dist.*)?cache';
 /** For the web app. */
 export const web = defineConfig(
   base,
+  environmentOnlyInConfig,
   globalIgnores(['**/.next/', '**/next-env.d.ts']),
   next.configs['core-web-vitals'],
   reactHooks.configs.flat.recommended,

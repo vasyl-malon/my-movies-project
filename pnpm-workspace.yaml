@@ -4,6 +4,10 @@ packages:
 
 engineStrict: true
 
+allowBuilds:
+  # Its script only fetches a fallback for platforms without a prebuilt binary.
+  '@swc/core': false
+
 catalog:
   '@types/node': ^24.19.5
   eslint: ^10.17.0

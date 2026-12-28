@@ -31,6 +31,8 @@ describe('dependency-cruiser rules', () => {
   const reported = summary.violations.map(({ from, rule }) => `${rule.name}: ${from}`);
 
   it.each([
+    ['api-8-general-folders-stay-general', 'apps/api/src/shared/imports-module.ts'],
+    ['api-8-general-folders-stay-general', 'apps/api/src/config/imports-module-type.ts'],
     ['repo-1-apps-never-import-each-other', 'apps/web/src/app/imports-api-by-path.ts'],
     ['repo-1-apps-never-import-each-other', 'apps/web/src/app/imports-api-by-name.ts'],
     ['repo-1-apps-never-import-each-other', 'apps/api/src/imports-web-by-path.ts'],

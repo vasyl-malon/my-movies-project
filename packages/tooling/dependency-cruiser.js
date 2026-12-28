@@ -12,6 +12,13 @@ const APPS = ['^apps/', '^@my-movies/(web|api)(/|$)'];
 export default {
   forbidden: [
     {
+      name: 'api-8-general-folders-stay-general',
+      comment: 'shared/ and config/ never import from modules/ (ADR 0015).',
+      severity: 'error',
+      from: { path: '^apps/api/src/(shared|config)/' },
+      to: { path: '^apps/api/src/modules/' },
+    },
+    {
       name: 'repo-1-apps-never-import-each-other',
       comment: 'Apps share code only through packages (ADR 0004, ADR 0015).',
       severity: 'error',
@@ -38,6 +45,6 @@ export default {
     // Type-only imports count too.
     tsPreCompilationDeps: true,
     doNotFollow: { path: 'node_modules' },
-    exclude: { path: '^packages/tooling/fixtures/|(^|/)\\.next/' },
+    exclude: { path: '^packages/tooling/fixtures/|(^|/)(\\.next|dist)/' },
   },
 };
