@@ -20,7 +20,7 @@ Browser → Next.js (apps/web) → NestJS (apps/api) → Postgres (Neon)
 | `apps/web` | `@my-movies/web` | Next.js, App Router | none |
 | `apps/api` | `@my-movies/api` | NestJS | none |
 | `packages/contracts` | `@my-movies/contracts` | Generated API client and types ([0011](adr/0011-contract-generated-from-nestjs.md)) | `.` |
-| `packages/tooling` | `@my-movies/tooling` | Shared TypeScript and ESLint setup | `./tsconfig/*`, `./eslint` |
+| `packages/tooling` | `@my-movies/tooling` | Shared TypeScript and ESLint setup, and the dependency-cruiser rules | `./tsconfig/*`, `./eslint` |
 
 `web` depends on `contracts`, and both apps use `tooling`. Apps never import each other.
 

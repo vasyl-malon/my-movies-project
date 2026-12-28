@@ -1,0 +1,18 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "tasks": {
+    // Not a real script. It makes a change in a package invalidate the cached
+    // results of the packages that use it, while tasks still run in parallel.
+    "transit": { "dependsOn": ["^transit"] },
+    "dev": { "cache": false, "persistent": true },
+    "lint": { "dependsOn": ["transit"] },
+    // Reads every package, so its result cannot be cached per package.
+    "boundaries": { "cache": false },
+    "typecheck": { "dependsOn": ["transit"] },
+    "unit": { "dependsOn": ["transit"] },
+    "build": {
+      "dependsOn": ["transit"],
+      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
+    }
+  }
+}
