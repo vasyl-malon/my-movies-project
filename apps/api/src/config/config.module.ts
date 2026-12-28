@@ -1,5 +1,5 @@
-import { Global, Module } from '@nestjs/common';
-import { readConfig } from './config.js';
+import { Global, type INestApplicationContext, Module } from '@nestjs/common';
+import { type Config, readConfig } from './config.js';
 
 export const CONFIG = Symbol('CONFIG');
 
@@ -13,3 +13,8 @@ export const CONFIG = Symbol('CONFIG');
   exports: [CONFIG],
 })
 export class ConfigModule {}
+
+/** For code outside dependency injection. Classes inject `CONFIG` instead. */
+export function getConfig(app: INestApplicationContext): Config {
+  return app.get<Config>(CONFIG);
+}

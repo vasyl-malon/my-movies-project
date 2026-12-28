@@ -44,7 +44,13 @@ export default {
   options: {
     // Type-only imports count too.
     tsPreCompilationDeps: true,
+    // Or a package that only has `exports`, and no `main`, is not found.
+    enhancedResolveOptions: {
+      exportsFields: ['exports'],
+      conditionNames: ['import', 'require', 'node', 'default', 'types'],
+    },
     doNotFollow: { path: 'node_modules' },
-    exclude: { path: '^packages/tooling/fixtures/|(^|/)(\\.next|dist)/' },
+    // Only our own build output. npm packages have dist/ folders too, and rules must see them.
+    exclude: { path: '^packages/tooling/fixtures/|^(apps|packages)/[^/]+/(\\.next|dist)/' },
   },
 };

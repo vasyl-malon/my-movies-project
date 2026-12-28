@@ -51,8 +51,9 @@ describe('dependency-cruiser rules', () => {
 
   it('follows the allowed imports, so that a rule could have reported them', () => {
     const allowed = modules.filter(({ source }) => source.includes('/allowed-imports-'));
-    const broken = allowed.filter(({ dependencies }) =>
-      dependencies.some(({ couldNotResolve }) => couldNotResolve),
+    const broken = allowed.filter(
+      ({ dependencies }) =>
+        dependencies.length === 0 || dependencies.some(({ couldNotResolve }) => couldNotResolve),
     );
 
     expect(allowed).not.toEqual([]);

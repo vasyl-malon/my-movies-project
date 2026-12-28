@@ -18,6 +18,15 @@ function linterFor(app: string, config: typeof web) {
 
 const ERROR = 2;
 
+/** Each app has the same examples in its own folder. */
+const readsEnvironment = (folder: string) => [
+  ['no-restricted-properties', `${folder}reads-environment.ts`],
+  ['no-restricted-properties', `${folder}reads-environment-by-destructuring.ts`],
+  ['no-restricted-properties', `${folder}reads-environment-by-global.ts`],
+  ['no-restricted-properties', `${folder}reads-environment-by-node-global.ts`],
+  ['@typescript-eslint/no-restricted-imports', `${folder}reads-environment-by-import.ts`],
+];
+
 describe('ESLint rules for the web app', () => {
   const rulesReportedFor = linterFor('web', web);
 
@@ -34,10 +43,7 @@ describe('ESLint rules for the web app', () => {
     ['@eslint-community/eslint-comments/require-description', 'app/disables-line-without-reason.ts'],
     ['@eslint-community/eslint-comments/require-description', 'app/disables-file-without-reason.ts'],
     ['no-restricted-imports', 'config/caches-in-config.ts'],
-    ['no-restricted-properties', 'app/reads-environment.ts'],
-    ['no-restricted-properties', 'app/reads-environment-by-destructuring.ts'],
-    ['no-restricted-properties', 'app/reads-environment-by-global.ts'],
-    ['@typescript-eslint/no-restricted-imports', 'app/reads-environment-by-import.ts'],
+    ...readsEnvironment('app/'),
   ])('%s reports %s', async (ruleId, file) => {
     expect(await rulesReportedFor(file)).toEqual([{ ruleId, severity: ERROR }]);
   });
@@ -57,10 +63,10 @@ describe('ESLint rules for the API', () => {
 
   it.each([
     ['no-console', 'logs-to-console.ts'],
-    ['no-restricted-properties', 'reads-environment.ts'],
-    ['no-restricted-properties', 'reads-environment-by-destructuring.ts'],
-    ['no-restricted-properties', 'reads-environment-by-global.ts'],
-    ['@typescript-eslint/no-restricted-imports', 'reads-environment-by-import.ts'],
+    ['no-restricted-properties', 'logs-to-console-by-global.ts'],
+    ['@typescript-eslint/no-restricted-imports', 'logs-to-console-by-import.ts'],
+    ['@typescript-eslint/no-restricted-imports', 'config/logs-to-console-in-config.ts'],
+    ...readsEnvironment(''),
   ])('%s reports %s', async (ruleId, file) => {
     expect(await rulesReportedFor(file)).toEqual([{ ruleId, severity: ERROR }]);
   });
