@@ -105,7 +105,7 @@ Copy these patterns once they are built in R1a:
 - Tests never call the real OMDb. They use a small fake server.
 - End-to-end tests sign in by writing a session to the test database. The app has no test login.
 
-All levels run in CI and must pass before merging. Merging to `main` deploys to production ([0014](adr/0014-deployment-migrations-backups.md)).
+All levels run in CI and must pass before merging. PRs go to `develop`, which deploys to staging. A release PR from `develop` to `main` deploys to production ([0014](adr/0014-deployment-migrations-backups.md), [0017](adr/0017-develop-staging-main-production.md)).
 
 ## R0 checks
 
@@ -141,3 +141,4 @@ Before the repo becomes public, complete [the checklist](going-public.md).
 - [0014](adr/0014-deployment-migrations-backups.md) Deployment, migrations and backups
 - [0015](adr/0015-architecture-enforcement.md) Architecture enforcement
 - [0016](adr/0016-lookup-limit-and-stored-not-found.md) Lookup Limit and stored `not_found` results
+- [0017](adr/0017-develop-staging-main-production.md) `develop` is staging, `main` is production

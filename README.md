@@ -24,6 +24,10 @@ CI runs these on every pull request.
 | `pnpm unit` | Unit tests |
 | `pnpm build` | Production build |
 
+## Branches
+
+Branch from `develop` and open pull requests to it. `develop` is for staging and `main` is for production, which is released by a pull request from `develop` to `main`. Neither deploys anywhere yet.
+
 ## Documentation
 
 Start with [the architecture](docs/architecture.md). [ADR 0015](docs/adr/0015-architecture-enforcement.md) lists the enforced rules. Each import and lint rule has an example that breaks it in `packages/tooling/fixtures/`, and a test that checks it is reported.

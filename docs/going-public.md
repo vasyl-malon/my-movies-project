@@ -1,6 +1,6 @@
 # Before making the repo public
 
-Do this once in R0, before the `main` ruleset is turned on. Publishing cannot be undone: assume anything visible for a minute has been copied.
+Do this once in R0, before the `main` and `develop` rulesets are turned on. Publishing cannot be undone: assume anything visible for a minute has been copied.
 
 ## Secrets
 
@@ -26,4 +26,4 @@ Do this once in R0, before the `main` ruleset is turned on. Publishing cannot be
 ## Right after publishing
 
 - [ ] Turn on secret scanning alerts and push protection.
-- [ ] Turn on the `main` ruleset, then the Claude deny rules ([ADR 0015](adr/0015-architecture-enforcement.md)).
+- [ ] Turn on the `main` and `develop` rulesets, then the Claude deny rules ([ADR 0015](adr/0015-architecture-enforcement.md), [ADR 0017](adr/0017-develop-staging-main-production.md)).
