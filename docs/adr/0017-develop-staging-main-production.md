@@ -8,7 +8,7 @@ Amends [ADR 0014](0014-deployment-migrations-backups.md) and [ADR 0015](0015-arc
 - **Separation**: staging never uses production's database or secrets.
 - **Merging**: PRs to `develop` are squashed, as before. Release PRs use a merge commit, because squashing would give the branches different histories and cause conflicts in later releases.
 - **Migrations**: a migration is never edited once it is on `develop`, because staging has already run it.
-- **Rulesets**: both branches accept changes only by PR with every required check passing, and block force pushes and deletion. Nobody can bypass them.
+- **Rulesets**: both branches accept changes only by PR with every required check passing, and block force pushes and deletion. Nobody can bypass them. Only `develop` requires an up-to-date branch. `main` cannot, because each release leaves a merge commit on `main` that `develop` never gets.
 
 ## Considered Options
 
