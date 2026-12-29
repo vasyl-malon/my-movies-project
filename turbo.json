@@ -10,9 +10,11 @@
     "boundaries": { "cache": false },
     "typecheck": { "dependsOn": ["transit"] },
     "unit": { "dependsOn": ["transit"] },
+    // Starts the built API, to test what production runs.
+    "@my-movies/api#api": { "dependsOn": ["transit", "build"] },
     "build": {
       "dependsOn": ["transit"],
-      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
+      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "dist/**"]
     }
   }
 }

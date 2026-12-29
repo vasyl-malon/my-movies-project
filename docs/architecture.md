@@ -38,9 +38,10 @@ modules/<module>/
   <module>.tables.ts        Drizzle tables
   dto/                      requests and responses, as Zod schemas
   domain/                   pure rules, only where they exist
-shared/                     database, filters, interceptors, pipes, logging, dto, testing
+shared/                     database, middleware, filters, interceptors, pipes, logging, dto, testing
 config/                     environment
 app.module.ts
+configure-app.ts            middleware and other app-wide setup, shared by main.ts and the tests
 main.ts
 ```
 

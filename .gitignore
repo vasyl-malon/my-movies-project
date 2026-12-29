@@ -8,6 +8,7 @@ next-env.d.ts
 
 # Secrets, in every folder
 .env*
+!.env.example
 *.age
 
 # Database dumps. Migrations are plain .sql files too, so their folders are exempt.

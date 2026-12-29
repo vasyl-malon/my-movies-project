@@ -11,6 +11,7 @@
     "lint": "turbo run lint boundaries",
     "typecheck": "turbo run typecheck",
     "unit": "turbo run unit",
+    "api": "turbo run api",
     "build": "turbo run build"
   },
   "devDependencies": {

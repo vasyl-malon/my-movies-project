@@ -1,0 +1,4 @@
+{
+  "extends": "@my-movies/tooling/tsconfig/nest.json",
+  "include": ["src", "test", "*.ts"]
+}

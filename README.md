@@ -8,10 +8,16 @@ You need Node 24 and [pnpm](https://pnpm.io/installation).
 
 ```sh
 pnpm install
+cp apps/api/.env.example apps/api/.env
+```
+
+Fill in `apps/api/.env`, which describes each variable. Then start both apps:
+
+```sh
 pnpm dev
 ```
 
-The web app is at <http://localhost:3000>.
+The web app is at <http://localhost:3000> and the API at <http://localhost:3001>. The API refuses every request without the secret from its `.env`, so opening it in a browser returns 403. To call it yourself, send the secret in the `X-Api-Secret` header.
 
 ## Checks
 
@@ -22,6 +28,7 @@ CI runs these on every pull request.
 | `pnpm lint` | ESLint, and the import rules with dependency-cruiser |
 | `pnpm typecheck` | Types, and that each package imports only what it lists |
 | `pnpm unit` | Unit tests |
+| `pnpm api` | API tests over HTTP |
 | `pnpm build` | Production build |
 
 ## Branches
